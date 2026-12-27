@@ -1,0 +1,22 @@
+{
+  "name": "pi-rsi-kit",
+  "version": "0.1.0",
+  "description": "Zero-dependency Pi-Subagents, Trace-Driven Strategic RSI & Safe Extension Hot-Reloading Diagnostic Kit",
+  "type": "module",
+  "bin": {
+    "pi-rsi": "./bin/pi-rsi.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "pi-agent",
+    "pi-subagents",
+    "pi-extension",
+    "rsi",
+    "diagnostics",
+    "hot-reload"
+  ],
+  "author": "@mercer (TheMoonlightLabs)",
+  "license": "MIT"
+}
