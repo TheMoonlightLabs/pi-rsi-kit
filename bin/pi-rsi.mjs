@@ -146,12 +146,22 @@ export function analyzeTrace(rawText) {
 }
 
 export function preflightExtension(filePath) {
+  if (typeof filePath !== 'string' || !filePath.trim()) {
+    return { ok: false, file: '', issues: ['Invalid or empty file path'], warnings: [] };
+  }
   const absPath = path.resolve(filePath);
   const issues = [];
   const warnings = [];
 
   if (!fs.existsSync(absPath)) {
     return { ok: false, file: absPath, issues: ['File does not exist'], warnings: [] };
+  }
+  const stat = fs.statSync(absPath);
+  if (!stat.isFile()) {
+    return { ok: false, file: absPath, issues: ['Path is not a regular file'], warnings: [] };
+  }
+  if (stat.size > 5 * 1024 * 1024) {
+    return { ok: false, file: absPath, issues: ['Extension exceeds 5MB size limit'], warnings: [] };
   }
 
   const code = fs.readFileSync(absPath, 'utf8');
