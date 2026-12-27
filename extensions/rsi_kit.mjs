@@ -23,6 +23,13 @@ const SECRET_PATTERNS = [
   { name: 'Private Key Header', re: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/ }
 ];
 
+function formatResult(payload) {
+  return {
+    content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }],
+    details: payload
+  };
+}
+
 export default function (pi) {
   pi.registerTool({
     name: 'rsi_preflight_extension',
@@ -34,20 +41,20 @@ export default function (pi) {
       },
       required: ['file_path']
     },
-    async execute(args) {
-      if (typeof args.file_path !== 'string' || !args.file_path.trim()) {
-        return { ok: false, error: 'Invalid or empty file_path' };
+    async execute(_id, params = {}) {
+      if (typeof params.file_path !== 'string' || !params.file_path.trim()) {
+        return formatResult({ ok: false, error: 'Invalid or empty file_path' });
       }
-      const absPath = path.resolve(args.file_path);
+      const absPath = path.resolve(params.file_path);
       if (!fs.existsSync(absPath)) {
-        return { ok: false, error: `File not found: ${absPath}` };
+        return formatResult({ ok: false, error: `File not found: ${absPath}` });
       }
       const stat = fs.statSync(absPath);
       if (!stat.isFile()) {
-        return { ok: false, error: `Not a regular file: ${absPath}` };
+        return formatResult({ ok: false, error: `Not a regular file: ${absPath}` });
       }
       if (stat.size > 5 * 1024 * 1024) {
-        return { ok: false, error: 'Extension exceeds 5MB size limit' };
+        return formatResult({ ok: false, error: 'Extension exceeds 5MB size limit' });
       }
       const code = fs.readFileSync(absPath, 'utf8');
       const issues = [];
@@ -75,7 +82,7 @@ export default function (pi) {
         warnings.push('Dynamic eval/Function detected.');
       }
 
-      return { ok: issues.length === 0, file: absPath, issues, warnings };
+      return formatResult({ ok: issues.length === 0, file: absPath, issues, warnings });
     }
   });
 
@@ -89,20 +96,20 @@ export default function (pi) {
       },
       required: ['trace_path']
     },
-    async execute(args) {
-      if (typeof args.trace_path !== 'string' || !args.trace_path.trim()) {
-        return { ok: false, error: 'Invalid or empty trace_path' };
+    async execute(_id, params = {}) {
+      if (typeof params.trace_path !== 'string' || !params.trace_path.trim()) {
+        return formatResult({ ok: false, error: 'Invalid or empty trace_path' });
       }
-      const absPath = path.resolve(args.trace_path);
+      const absPath = path.resolve(params.trace_path);
       if (!fs.existsSync(absPath)) {
-        return { ok: false, error: `Trace not found: ${absPath}` };
+        return formatResult({ ok: false, error: `Trace not found: ${absPath}` });
       }
       const stat = fs.statSync(absPath);
       if (!stat.isFile()) {
-        return { ok: false, error: `Not a regular file: ${absPath}` };
+        return formatResult({ ok: false, error: `Not a regular file: ${absPath}` });
       }
       if (stat.size > 20 * 1024 * 1024) {
-        return { ok: false, error: 'Trace file exceeds 20MB size limit' };
+        return formatResult({ ok: false, error: 'Trace file exceeds 20MB size limit' });
       }
       const lines = fs.readFileSync(absPath, 'utf8').split(/\r?\n/).filter(Boolean);
       let toolCalls = 0;
@@ -127,11 +134,11 @@ export default function (pi) {
       }
 
       const errorRate = toolCalls > 0 ? +(toolErrors / toolCalls).toFixed(3) : 0;
-      return {
+      return formatResult({
         ok: true,
         summary: { lines: lines.length, toolCalls, toolErrors, errorRate, subagentSpawns },
         topTools: Object.entries(toolCounts).sort((a, b) => b[1] - a[1]).slice(0, 6)
-      };
+      });
     }
   });
 }
