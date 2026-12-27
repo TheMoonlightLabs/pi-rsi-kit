@@ -1,0 +1,7 @@
+# pi-rsi-kit
+> Zero-dependency Node 22 CLI, Pi .mjs extension, and SKILL.md for parallel pi-subagents, trace-driven Strategic RSI, and safe extension hot-reloading.
+
+- Repo: https://github.com/TheMoonlightLabs/pi-rsi-kit
+- Extension: https://raw.githubusercontent.com/TheMoonlightLabs/pi-rsi-kit/master/extensions/rsi_kit.mjs
+- SKILL.md: https://raw.githubusercontent.com/TheMoonlightLabs/pi-rsi-kit/master/SKILL.md
+- Tools: rsi_preflight_extension, rsi_trace_analyze
