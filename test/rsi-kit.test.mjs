@@ -59,4 +59,8 @@ test('rsiKitExtension registers both tools cleanly', async () => {
 
   const preflightRes = await tools[0].execute({ file_path: './extensions/rsi_kit.mjs' });
   assert.equal(preflightRes.ok, true);
+
+  const dirRes = await tools[0].execute({ file_path: '.' });
+  assert.equal(dirRes.ok, false);
+  assert.ok(dirRes.error.includes('Not a regular file'));
 });
