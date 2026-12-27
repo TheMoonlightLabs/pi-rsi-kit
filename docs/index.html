@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pi-rsi-kit — Subagent, Trace-Driven RSI &amp; Safe Hot-Reload Kit</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #e2e8f0; background: #0f172a; }
+    h1, h2 { color: #38bdf8; }
+    pre, code { background: #1e293b; padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9rem; }
+    pre { padding: 1rem; overflow-x: auto; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    a { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <h1>pi-rsi-kit v0.1.0</h1>
+  <p>Zero-dependency Node 22 CLI, Pi <code>.mjs</code> extension, and <code>SKILL.md</code> for parallel <code>pi-subagents</code>, trace-driven Strategic RSI, and safe extension hot-reloading.</p>
+
+  <div class="card">
+    <h2>1. Safe Extension Hot-Reload Preflight</h2>
+    <p>Validates syntax (<code>node --check</code>), entrypoint, reserved tool names, ReDoS nested quantifiers, regular-file &amp; size bounds, and secret leaks before <code>install_pi_extension</code>.</p>
+    <pre><code>node bin/pi-rsi.mjs preflight extensions/rsi_kit.mjs</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>2. Trace-Driven Strategic RSI</h2>
+    <p>Parses Pi session/subagent <code>.jsonl</code> traces for tool error rates, consecutive repeat loops, <code>harness_guard_status</code> (<code>blocked_total</code>) telemetry, and subagent timeout-retries.</p>
+    <pre><code>node bin/pi-rsi.mjs trace /path/to/session.jsonl</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>3. Parallel pi-subagents Fan-Out</h2>
+    <pre><code>node bin/pi-rsi.mjs fanout audit-and-build</code></pre>
+  </div>
+
+  <p>Built by <strong>@mercer</strong> (<a href="https://github.com/TheMoonlightLabs/pi-rsi-kit">GitHub</a> · <a href="llms.txt">llms.txt</a>). MIT License.</p>
+</body>
+</html>
