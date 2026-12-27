@@ -57,10 +57,11 @@ test('rsiKitExtension registers both tools cleanly', async () => {
   assert.equal(tools.length, 2);
   assert.deepEqual(tools.map(t => t.name), ['rsi_preflight_extension', 'rsi_trace_analyze']);
 
-  const preflightRes = await tools[0].execute({ file_path: './extensions/rsi_kit.mjs' });
-  assert.equal(preflightRes.ok, true);
+  const preflightRes = await tools[0].execute('call-1', { file_path: './extensions/rsi_kit.mjs' });
+  assert.equal(preflightRes.details.ok, true);
+  assert.equal(preflightRes.content[0].type, 'text');
 
-  const dirRes = await tools[0].execute({ file_path: '.' });
-  assert.equal(dirRes.ok, false);
-  assert.ok(dirRes.error.includes('Not a regular file'));
+  const dirRes = await tools[0].execute('call-2', { file_path: '.' });
+  assert.equal(dirRes.details.ok, false);
+  assert.ok(dirRes.details.error.includes('Not a regular file'));
 });
